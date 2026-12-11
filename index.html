@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-root="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Math Hub · Math Games, Projects & Puzzles for Grades K–5</title>
+  <meta name="description" content="Math Hub: math games, projects, and puzzles for grades K–5.">
+  <meta name="theme-color" content="#6558d3">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <script type="module" src="js/pages/home.js"></script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-current="page">
+        <span class="logo-mark" aria-hidden="true">✦</span>
+        <span class="logo-text">Math Hub</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a class="nav-link nav-games" href="games/games.html">Games</a></li>
+          <li><a class="nav-link nav-projects" href="projects/projects.html">Projects</a></li>
+          <li><a class="nav-link nav-puzzles" href="puzzles/puzzles.html">Puzzles</a></li>
+        </ul>
+      </nav>
+      <div id="profile" class="profile"></div>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container home-hero">
+      <h1 class="welcome">Welcome to Math Hub!</h1>
+      <p class="home-mission">Math Hub is where math turns into play. Explore games, build projects and crack puzzles that make every number fun.</p>
+
+      <div id="continue" class="continue" hidden></div>
+
+
+      <nav class="home-links" aria-label="Math Hub sections">
+        <a class="home-link" href="games/games.html"><span class="home-link-icon" aria-hidden="true">🎮</span>Games</a>
+        <a class="home-link" href="projects/projects.html"><span class="home-link-icon" aria-hidden="true">🎨</span>Projects</a>
+        <a class="home-link" href="puzzles/puzzles.html"><span class="home-link-icon" aria-hidden="true">🧩</span>Puzzles</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-bottom">© <span id="year">2026</span> Math Hub</p>
+  </footer>
+</body>
+</html>

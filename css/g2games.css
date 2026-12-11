@@ -1,0 +1,246 @@
+/* =========================================================
+   Math Hub: Grade 2 Games
+   Grade 2 uses the shared game engine (g5games.css) and the Grade 3/4 kit pieces,
+   with a bright "toy box" look on top: chunky building-block colors, studs and thick outlines.
+   Shared Grade 2 pieces start with .g2-; each topic has a short prefix
+   (ni-, pf-, ab-, af-, jd-, eo-, gg-, ss-, pp-, me-, tm-, dc-).
+   ========================================================= */
+
+.g2-page {
+  --g5-night: #1e1b4b;
+  --g5-deep: #312e81;
+  --g5-cyan: #fde047;
+  --g5-violet: #f97316;
+  --g5-gold: #facc15;
+  --g2-red: #ef4444;
+  --g2-blue: #3b82f6;
+  --g2-yellow: #facc15;
+  --g2-green: #22c55e;
+  --g2-ink: #1e293b;
+  background:
+    radial-gradient(circle at 10px 10px, rgba(255, 255, 255, 0.09) 0 5px, transparent 6px) 0 0 / 28px 28px,
+    linear-gradient(160deg, #312e81 0%, #3730a3 45%, #1e3a8a 100%);
+  background-attachment: fixed;
+}
+.g2-page .g5-xp-fill,
+.g2-page .g5-world-progress span { background: repeating-linear-gradient(90deg, var(--g2-red) 0 18px, var(--g2-yellow) 18px 36px, var(--g2-green) 36px 54px, var(--g2-blue) 54px 72px); }
+.g2-page .g5-hud { background: linear-gradient(90deg, rgba(239, 68, 68, 0.3), rgba(250, 204, 21, 0.25), rgba(59, 130, 246, 0.3)); }
+.g2-page .g5-world-link { border-width: 4px; border-style: solid; border-radius: 14px; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3); }
+.g2-page .g5-panel { border: 4px solid #1e293b; border-radius: 18px; box-shadow: 0 7px 0 #1e293b; }
+.g2-page .g5-btn { border-radius: 12px; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3); font-size: 1.05rem; }
+.g2-page .g5-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); }
+.g2-page .g5-btn-small { min-width: 44px; min-height: 44px; }
+.g2-page .g5-replay { font-size: 1.3rem; }
+
+/* ---------- Grade 2 themes ---------- */
+
+.g5-theme-g2island { --g5-bg: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 45%, #fde68a 45%, #fcd34d 60%, #0ea5e9 60%, #0369a1 100%); --g5-scene: radial-gradient(circle at 85% 15%, rgba(254,240,138,.95) 0 30px, transparent 31px); }
+.g5-theme-g2treasure { --g5-bg: linear-gradient(180deg, #92400e, #451a03); --g5-scene: radial-gradient(circle at 20% 30%, rgba(250,204,21,.3) 0 20px, transparent 21px), radial-gradient(circle at 75% 70%, rgba(250,204,21,.25) 0 28px, transparent 29px); }
+.g5-theme-g2village { --g5-bg: linear-gradient(180deg, #93c5fd 0%, #dbeafe 50%, #86efac 50%, #16a34a 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(239,68,68,.2) 0 40px, transparent 40px 70px); }
+.g5-theme-g2factory { --g5-bg: linear-gradient(180deg, #475569, #1e293b); --g5-scene: repeating-linear-gradient(135deg, rgba(250,204,21,.18) 0 14px, rgba(0,0,0,.15) 14px 28px); }
+.g5-theme-g2belt { --g5-bg: linear-gradient(180deg, #1d4ed8, #1e3a8a); --g5-scene: repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 12px, transparent 12px 36px); }
+.g5-theme-g2blockcity { --g5-bg: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 50%, #a3a3a3 50%, #525252 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(239,68,68,.35) 0 30px, rgba(59,130,246,.35) 30px 60px, rgba(250,204,21,.35) 60px 90px, transparent 90px 120px); }
+.g5-theme-g2bakery { --g5-bg: linear-gradient(180deg, #fed7aa 0%, #fdba74 55%, #92400e 55%, #78350f 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 20px, rgba(251,146,60,.2) 20px 40px); }
+.g5-theme-g2toystore { --g5-bg: linear-gradient(180deg, #f472b6, #9d174d); --g5-scene: radial-gradient(circle at 15% 25%, rgba(253,224,71,.35) 0 22px, transparent 23px), radial-gradient(circle at 80% 65%, rgba(147,197,253,.35) 0 30px, transparent 31px); }
+.g5-theme-g2farm { --g5-bg: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 40%, #84cc16 40%, #3f6212 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(185,28,28,.3) 0 10px, transparent 10px 50px); }
+.g5-theme-g2balloons { --g5-bg: linear-gradient(180deg, #0ea5e9, #bae6fd); --g5-scene: radial-gradient(ellipse at 20% 30%, rgba(255,255,255,.7) 0 40px, transparent 41px), radial-gradient(ellipse at 75% 20%, rgba(255,255,255,.6) 0 30px, transparent 31px); }
+.g5-theme-g2grocery { --g5-bg: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 50%, #e5e7eb 50%, #9ca3af 100%); --g5-scene: repeating-linear-gradient(0deg, rgba(22,101,52,.2) 0 4px, transparent 4px 60px); }
+.g5-theme-g2detective { --g5-bg: linear-gradient(180deg, #6d28d9, #2e1065); --g5-scene: radial-gradient(circle at 80% 20%, rgba(250,204,21,.25), transparent 28%); }
+.g5-theme-g2mystery { --g5-bg: linear-gradient(180deg, #1e293b, #020617); --g5-scene: radial-gradient(circle at 30% 10%, rgba(253,224,71,.2), transparent 40%), repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 6px, transparent 6px 12px); }
+.g5-theme-g2fair { --g5-bg: linear-gradient(180deg, #f97316 0%, #facc15 55%, #22c55e 55%, #15803d 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(239,68,68,.3) 0 24px, rgba(255,255,255,.3) 24px 48px); }
+.g5-theme-g2playground { --g5-bg: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 45%, #fdba74 45%, #ea580c 100%); --g5-scene: radial-gradient(circle at 12% 18%, rgba(254,240,138,.9) 0 26px, transparent 27px); }
+.g5-theme-g2monsters { --g5-bg: radial-gradient(circle at 50% 110%, #a855f7, #3b0764 70%); --g5-scene: radial-gradient(circle at 20% 30%, rgba(163,230,53,.28) 0 24px, transparent 25px), radial-gradient(circle at 80% 25%, rgba(244,114,182,.25) 0 32px, transparent 33px); }
+.g5-theme-g2party { --g5-bg: linear-gradient(180deg, #ec4899, #7e22ce); --g5-scene: radial-gradient(circle at 10% 20%, rgba(250,204,21,.6) 0 5px, transparent 6px) 0 0 / 46px 46px; }
+.g5-theme-g2garden { --g5-bg: linear-gradient(180deg, #bae6fd 0%, #f0f9ff 40%, #4ade80 40%, #15803d 100%); --g5-scene: radial-gradient(circle at 15% 70%, rgba(244,114,182,.5) 0 10px, transparent 11px) 0 0 / 60px 60px; }
+.g5-theme-g2zoo { --g5-bg: linear-gradient(180deg, #fde68a 0%, #fef3c7 35%, #65a30d 35%, #365314 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(120,53,15,.35) 0 6px, transparent 6px 40px); }
+.g5-theme-g2safari { --g5-bg: linear-gradient(180deg, #fb923c 0%, #fdba74 45%, #ca8a04 45%, #713f12 100%); --g5-scene: radial-gradient(circle at 80% 18%, rgba(254,240,138,.9) 0 30px, transparent 31px); }
+.g5-theme-g2jungle { --g5-bg: linear-gradient(180deg, #15803d, #052e16); --g5-scene: repeating-linear-gradient(110deg, rgba(134,239,172,.12) 0 14px, transparent 14px 50px); }
+.g5-theme-g2shapecity { --g5-bg: linear-gradient(180deg, #a5f3fc 0%, #e0f2fe 50%, #94a3b8 50%, #334155 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(234,88,12,.3) 0 36px, transparent 36px 52px, rgba(37,99,235,.3) 52px 84px, transparent 84px 104px); }
+.g5-theme-g2pizza { --g5-bg: linear-gradient(180deg, #dc2626, #7f1d1d); --g5-scene: repeating-conic-gradient(rgba(255,255,255,.12) 0 25%, transparent 0 50%) 0 0 / 40px 40px; }
+.g5-theme-g2kitchen { --g5-bg: linear-gradient(180deg, #fef9c3 0%, #fde68a 55%, #b45309 55%, #78350f 100%); --g5-scene: repeating-linear-gradient(0deg, rgba(255,255,255,.3) 0 2px, transparent 2px 30px), repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 2px, transparent 2px 30px); }
+.g5-theme-g2pizzaparty { --g5-bg: linear-gradient(180deg, #f97316, #9a3412); --g5-scene: radial-gradient(circle at 15% 25%, rgba(254,240,138,.6) 0 6px, transparent 7px) 0 0 / 50px 50px; }
+.g5-theme-g2explorer { --g5-bg: linear-gradient(180deg, #0d9488, #134e4a); --g5-scene: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 24px); }
+.g5-theme-g2measure { --g5-bg: linear-gradient(180deg, #0284c7, #0c4a6e); --g5-scene: repeating-linear-gradient(90deg, rgba(250,204,21,.18) 0 3px, transparent 3px 40px); }
+.g5-theme-g2playbuild { --g5-bg: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 45%, #a3e635 45%, #4d7c0f 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(120,53,15,.3) 0 8px, transparent 8px 60px); }
+.g5-theme-g2town { --g5-bg: linear-gradient(180deg, #fde68a 0%, #fcd34d 50%, #78716c 50%, #44403c 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(185,28,28,.25) 0 44px, transparent 44px 64px); }
+.g5-theme-g2clock { --g5-bg: radial-gradient(circle at 50% 40%, #2563eb, #172554 70%); --g5-scene: repeating-conic-gradient(from 0deg at 50% 40%, rgba(255,255,255,.08) 0 3deg, transparent 3deg 30deg); }
+.g5-theme-g2market { --g5-bg: linear-gradient(180deg, #22c55e 0%, #86efac 45%, #f5f5f4 45%, #a8a29e 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(220,38,38,.35) 0 22px, rgba(255,255,255,.35) 22px 44px); }
+.g5-theme-g2datalab { --g5-bg: linear-gradient(180deg, #7c3aed, #3b0764); --g5-scene: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 26px), repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 1px, transparent 1px 26px); }
+.g5-theme-g2graphcase { --g5-bg: linear-gradient(180deg, #334155, #0f172a); --g5-scene: radial-gradient(circle at 75% 20%, rgba(250,204,21,.22), transparent 30%); }
+.g5-theme-g2classparty { --g5-bg: linear-gradient(180deg, #facc15 0%, #fb923c 50%, #ec4899 100%); --g5-scene: radial-gradient(circle at 12px 12px, rgba(255,255,255,.5) 0 4px, transparent 5px) 0 0 / 38px 38px; }
+
+/* ---------- Shared kit pieces used inside Grade 2 ---------- */
+
+.g2-page :is(.g4-card, .eo-card, .ss-card) {
+  display: inline-grid; place-items: center; gap: 0.2rem; min-width: 52px; min-height: 52px; padding: 0.35rem 0.6rem;
+  border-radius: 12px; background: #fff; border: 3px solid #1e293b; box-shadow: 0 4px 0 #1e293b; color: #0f172a; font: inherit; font-weight: 900;
+}
+.g2-page .g4-bin { display: grid; justify-items: center; align-content: start; gap: 0.3rem; min-width: 100px; min-height: 110px; padding: 0.5rem; border-radius: 14px; background: #eff6ff; border: 3px dashed #3b82f6; }
+.g2-page .g5-zone-hover { background: #fef9c3 !important; border-color: #f59e0b !important; }
+.g2-page .g5-selected { outline: 4px solid var(--g2-yellow); outline-offset: 2px; }
+.g2-page .g4-toggle[aria-pressed='true'] { background: #dbeafe; border-color: #2563eb; box-shadow: inset 0 0 0 3px #2563eb; }
+.g2-page .g4-scene { background: rgba(15, 23, 42, 0.62); border-color: rgba(255, 255, 255, 0.45); }
+.g2-page figure { margin: 0; display: grid; justify-items: center; gap: 0.3rem; }
+.g2-page figcaption { font-weight: 800; color: #334155; }
+
+/* Prompt text: big and easy to read */
+.g2-page :is(.ni-story, .ni-clue, .ni-path, .pf-story, .ab-story, .ab-read, .af-story, .af-read, .jd-case, .jd-tag, .jd-text, .eo-story, .eo-label,
+  .gg-story, .gg-read, .ss-story, .ss-clue, .ss-real, .pp-story, .pp-read, .me-story, .me-cap, .tm-story, .dc-story) {
+  font-size: 1.2rem; font-weight: 800; line-height: 1.45; text-align: center; max-width: 60ch; color: var(--g2-ink);
+}
+.g2-page :is(.ni-sign, .pf-big, .ab-big, .af-big, .eo-big, .tm-digital, .tm-price) { font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
+.g2-page :is(.me-thing, .tm-icon) { font-size: 4rem; line-height: 1; text-align: center; margin: 0; }
+.g2-page :is(.ab-read, .af-read, .gg-read, .pp-read) { color: #1d4ed8; }
+
+/* Wrapping rows */
+.g2-page :is(.ni-chests, .ab-pair, .ab-boxes, .eo-plates, .gg-controls, .gg-habs, .ss-row, .pp-row, .me-boards, .tm-key, .dc-votes, .pf-legend, .af-shelves) {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.7rem;
+}
+
+/* ---------- Kit: base-ten blocks and the place-value mat ---------- */
+.g2-block { display: block; }
+.g2-blocks { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 0.8rem; }
+.g2-bgroup { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 3px; max-width: 360px; }
+.g2-bg-o { max-width: 120px; }
+.g2-mat { display: grid; gap: 0.6rem; justify-items: center; width: 100%; }
+.g2-cols { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.g2-col { display: grid; justify-items: center; align-content: start; gap: 0.3rem; min-width: 112px; padding: 0.5rem; border-radius: 14px; border: 3px solid #1e293b; background: #fff; }
+.g2-col-h { background: #eff6ff; }
+.g2-col-t { background: #fef2f2; }
+.g2-col-o { background: #fefce8; }
+.g2-col-name { font-weight: 900; }
+.g2-pile { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 2px; min-height: 64px; max-width: 220px; }
+.g2-count { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.g2-col-btns, .g2-trades { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.g2-mat-total { font-size: 1.3rem; font-weight: 900; }
+
+/* ---------- Kit: money ---------- */
+.g2-money { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem; max-width: 620px; }
+.g2-coin, .g2-bill { display: block; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.2)); }
+.g2-purse { display: grid; gap: 0.6rem; justify-items: center; width: 100%; }
+.g2-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.g2-bank-item { display: grid; justify-items: center; gap: 0.15rem; min-width: 74px; padding: 0.4rem; border-radius: 14px; border: 3px solid #1e293b; background: #fff; box-shadow: 0 4px 0 #1e293b; font: inherit; font-weight: 800; cursor: pointer; }
+.g2-bank-item:hover, .g2-bank-item:focus-visible { background: #fef9c3; }
+.g2-bank-item:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e293b; }
+.g2-tray { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.3rem; min-height: 70px; width: min(100%, 560px); padding: 0.5rem; border-radius: 16px; background: #dcfce7; border: 3px dashed #16a34a; }
+.g2-tray-item { padding: 0; border: 0; background: none; cursor: pointer; }
+.g2-sum { font-size: 1.3rem; font-weight: 900; }
+
+/* ---------- Kit: 3D and flat shapes ---------- */
+.g2-solid, .g2-flatshape { display: block; max-width: 100%; height: auto; }
+.g2-turn { display: grid; justify-items: center; gap: 0.4rem; }
+.g2-solid-view { display: grid; place-items: center; min-height: 170px; }
+.g2-turn-btns { display: flex; gap: 0.4rem; }
+
+/* ---------- Kit: ruler, pairs, order picker ---------- */
+.g2-ruler { width: 100%; max-width: 660px; height: auto; }
+.g2-pairs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; font-size: 1.7rem; max-width: 560px; }
+.g2-pair { display: inline-flex; gap: 2px; padding: 0.15rem 0.35rem; border-radius: 12px; background: #dbeafe; border: 3px solid #2563eb; }
+.g2-alone { background: #fee2e2; border-color: #dc2626; border-style: dashed; }
+.g2-order { display: grid; gap: 0.6rem; justify-items: center; width: 100%; }
+.g2-order-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.g2-order-card { min-width: 64px; min-height: 52px; padding: 0.4rem 0.7rem; border-radius: 12px; border: 3px solid #1e293b; background: #fff; box-shadow: 0 4px 0 #1e293b; font: inherit; font-size: 1.2rem; font-weight: 900; cursor: pointer; }
+.g2-order-card:disabled { opacity: 0.35; cursor: default; }
+.g2-order-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem; }
+.g2-order-label { font-weight: 900; }
+.g2-order-slot { display: inline-grid; place-items: center; min-width: 58px; min-height: 46px; padding: 0.2rem 0.5rem; border-radius: 10px; border: 3px dashed #94a3b8; background: #f8fafc; font-weight: 900; }
+.g2-order-slot.full { border-style: solid; border-color: #16a34a; background: #dcfce7; }
+
+/* ---------- 1 Numbers to 1000 (ni-) ---------- */
+.ni-island, .ni-map { background: linear-gradient(180deg, #ecfeff, #fef9c3); }
+.ni-sign { padding: 0.5rem 1rem; border-radius: 10px; background: #a16207; color: #fef3c7; border: 4px solid #713f12; font-size: clamp(1.2rem, 4vw, 1.7rem); }
+.ni-chest { display: inline-grid; justify-items: center; font-size: 2.6rem; }
+.ni-chest b { font-size: 1.6rem; }
+.ni-vs { font-size: 2rem; font-weight: 900; color: #0369a1; }
+
+/* ---------- 2 Place value (pf-) ---------- */
+.pf-floor, .pf-belt { background: linear-gradient(180deg, #f8fafc, #e2e8f0); }
+.pf-chart { display: flex; justify-content: center; gap: 0; border: 3px solid #1e293b; border-radius: 12px; overflow: hidden; }
+.pf-cell { display: grid; justify-items: center; min-width: 84px; padding: 0.4rem; background: #fff; border-right: 3px solid #1e293b; font-size: 1.8rem; font-weight: 900; }
+.pf-cell:last-child { border-right: 0; }
+.pf-cell small { font-size: 0.8rem; font-weight: 800; color: #475569; }
+.pf-cell.hl { background: #fde047; }
+
+/* ---------- 3 Addition (ab-) ---------- */
+.ab-kitchen, .ab-chest, .ab-shop { background: linear-gradient(180deg, #fff7ed, #ffedd5); }
+.ab-plus { font-size: 2rem; font-weight: 900; color: #c2410c; }
+.ab-column { margin: 0; padding: 0.6rem 1rem; border-radius: 12px; background: #fff; border: 3px solid #1e293b; font: 900 clamp(1.6rem, 6vw, 2.2rem)/1.2 ui-monospace, Menlo, monospace; text-align: right; }
+.ab-box { display: inline-grid; justify-items: center; font-size: 2.2rem; }
+.ab-box b { font-size: 1.3rem; }
+
+/* ---------- 4 Subtraction (af-) ---------- */
+.af-farm, .af-sky, .af-store { background: linear-gradient(180deg, #f0fdf4, #fefce8); }
+.af-barn { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; max-width: 540px; padding: 0.6rem; border-radius: 14px; background: #fee2e2; border: 4px solid #b91c1c; }
+.af-animal { min-width: 48px; min-height: 48px; border-radius: 12px; border: 2px solid #b91c1c; background: #fff; font-size: 1.6rem; cursor: pointer; }
+.af-animal:disabled { opacity: 0.25; }
+.g2-page .af-balloon { min-width: 84px; min-height: 84px; border-radius: 50% 50% 46% 46%; font-size: 1.3rem; }
+.af-shelf { display: grid; justify-items: center; gap: 0.15rem; min-width: 110px; padding: 0.5rem; border-radius: 12px; background: #fff; border: 3px solid #166534; font-weight: 800; }
+.af-shelf-icon { font-size: 2rem; }
+
+/* ---------- 5 Word problems (jd-) ---------- */
+.jd-desk, .jd-booth { background: linear-gradient(180deg, #faf5ff, #ede9fe); }
+.jd-text { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+.jd-word { padding: 0.15rem 0.35rem; border-radius: 8px; border: 2px solid transparent; background: none; font: inherit; cursor: pointer; }
+.jd-word:hover, .jd-word:focus-visible { border-color: #a78bfa; }
+.jd-word[aria-pressed='true'] { background: #fde047; border-color: #ca8a04; }
+.jd-board { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; }
+.jd-piece { display: block; width: 44px; height: 44px; border-radius: 8px; background: #e2e8f0; border: 2px dashed #94a3b8; }
+.jd-piece.on { background: #a78bfa; border: 2px solid #5b21b6; }
+
+/* ---------- 6 Even and odd (eo-) ---------- */
+.eo-park, .eo-lair, .eo-hall { background: linear-gradient(180deg, #fdf2f8, #fce7f3); }
+.eo-pairer { display: grid; justify-items: center; gap: 0.4rem; width: 100%; }
+.eo-tray, .eo-made { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; min-height: 56px; }
+.eo-item { min-width: 50px; min-height: 50px; border-radius: 12px; border: 3px solid #db2777; background: #fff; font-size: 1.6rem; cursor: pointer; }
+.eo-pair { display: inline-flex; gap: 2px; padding: 0.15rem 0.35rem; border-radius: 12px; background: #dbeafe; border: 3px solid #2563eb; font-size: 1.5rem; }
+.eo-pile { font-size: 1.6rem; text-align: center; }
+.eo-plate { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; min-width: 120px; min-height: 90px; padding: 0.4rem; border-radius: 50%; background: #fff; border: 4px solid #db2777; font-size: 1.4rem; }
+
+/* ---------- 7 Multiplication foundations (gg-) ---------- */
+.gg-garden, .gg-lair, .gg-park { background: linear-gradient(180deg, #f0fdf4, #dcfce7); }
+.gg-beds { display: grid; justify-items: center; gap: 0.4rem; width: 100%; }
+.g2-page .gg-patch { padding: 0.6rem; border-radius: 14px; background: #92400e; box-shadow: inset 0 0 0 4px #713f12; font-size: 1.5rem; }
+.gg-pile { font-size: 1.5rem; text-align: center; }
+.gg-hab { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; min-width: 96px; min-height: 84px; padding: 0.3rem; border-radius: 14px; background: #fef9c3; border: 3px solid #65a30d; font-size: 1.3rem; cursor: pointer; }
+.gg-hab:hover, .gg-hab:focus-visible { background: #fef08a; }
+
+/* ---------- 8 Shapes (ss-) ---------- */
+.ss-safari, .ss-trail, .ss-site { background: linear-gradient(180deg, #fff7ed, #fef3c7); }
+.ss-opt { display: inline-grid; place-items: center; }
+.ss-real { font-size: 1.5rem; }
+
+/* ---------- 9 Fractions (pp-) ---------- */
+.pp-kitchen, .pp-counter, .pp-table { background: linear-gradient(180deg, #fff7ed, #fee2e2); }
+.pp-rect { display: block; max-width: 100%; height: auto; }
+.pp-cutter, .pp-pizza { display: grid; justify-items: center; gap: 0.5rem; }
+.pp-guests { font-size: 2.2rem; text-align: center; margin: 0; }
+.pp-tray { display: grid; justify-items: center; gap: 0.3rem; }
+
+/* ---------- 10 Measurement (me-) ---------- */
+.me-desk, .me-bench, .me-site { background: linear-gradient(180deg, #f0fdfa, #fefce8); }
+.me-board { display: grid; justify-items: center; gap: 0.2rem; width: min(100%, 520px); padding: 0.4rem; border-radius: 14px; border: 3px solid #1e293b; background: #fff; font: inherit; cursor: pointer; }
+.me-board:hover, .me-board:focus-visible { background: #fef9c3; }
+.me-boards { flex-direction: column; }
+
+/* ---------- 11 Time and money (tm-) ---------- */
+.tm-tower, .tm-bank, .tm-arena, .tm-counter { background: linear-gradient(180deg, #eff6ff, #fefce8); }
+.tm-digital { padding: 0.2rem 0.8rem; border-radius: 12px; background: #0f172a; color: #4ade80; font-family: ui-monospace, Menlo, monospace; }
+.tm-price { padding: 0.3rem 0.9rem; border-radius: 12px; background: #fff; border: 3px dashed #dc2626; }
+.tm-key figcaption { font-size: 0.85rem; }
+
+/* ---------- 12 Data and graphs (dc-) ---------- */
+.dc-lab, .dc-case, .dc-hall { background: linear-gradient(180deg, #faf5ff, #fefce8); }
+.dc-vote { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #fff; border: 2px solid #94a3b8; font-size: 1.5rem; }
+.dc-votes { gap: 0.3rem; max-width: 560px; }
+.dc-table { border-collapse: collapse; font-weight: 800; font-size: 1.1rem; }
+.dc-table th, .dc-table td { padding: 0.3rem 0.8rem; border-bottom: 3px dashed #c4b5fd; text-align: left; }
+.dc-plot { width: 100%; max-width: 620px; height: auto; background: #fff; border-radius: 12px; }
+.dc-plot-wrap { display: grid; justify-items: center; gap: 0.4rem; width: 100%; }
+.dc-col { cursor: pointer; }
+.dc-col:hover, .dc-col:focus-visible { fill: rgba(250, 204, 21, 0.25); outline: none; }
+
+@media (max-width: 560px) {
+  .g2-col { min-width: 92px; }
+  .pf-cell { min-width: 64px; }
+  .g2-page :is(.me-thing, .tm-icon) { font-size: 3rem; }
+}

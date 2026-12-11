@@ -1,0 +1,369 @@
+/* =========================================================
+   Math Hub: Project Ideas pages
+   ========================================================= */
+
+body {
+  --grade: var(--projects);
+  --grade-tint: var(--projects-tint);
+}
+
+.projects-head {
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--projects-tint), #fff7d6);
+  border: 3px solid var(--projects);
+}
+
+.filters {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--line);
+}
+
+.filter-label {
+  margin: 0 0 12px;
+  font-weight: 900;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  border: 3px solid var(--projects);
+  background: var(--white);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.topic-chip:hover {
+  background: var(--projects-tint);
+}
+
+.topic-chip[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--projects) 85%, black);
+  color: var(--white);
+}
+
+.topic-chip-count {
+  min-width: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--projects-tint);
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.filter-count {
+  margin: 0 0 14px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.empty-emoji {
+  font-size: 2.6rem;
+  margin: 0;
+}
+
+.project-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 3px solid var(--projects);
+  box-shadow: 0 6px 0 var(--projects);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.project-card:hover {
+  transform: translateY(-4px) rotate(0.4deg);
+  box-shadow: 0 10px 0 var(--projects);
+}
+
+.project-card:focus-visible {
+  box-shadow: 0 6px 0 var(--projects), var(--focus);
+  border-radius: var(--radius-lg);
+}
+
+.project-emoji {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  font-size: 2.3rem;
+  border-radius: 20px;
+  background: var(--projects-tint);
+}
+
+.project-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.project-desc {
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+.chip-grade {
+  background: var(--projects-tint);
+  border-color: #fdba74;
+}
+
+.chip-concept {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+a.chip-concept:hover {
+  background: #e0e7ff;
+}
+
+/* ---------- One project ---------- */
+
+.project-head {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  margin-bottom: 26px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--projects-tint), #fff7d6);
+  border: 3px solid var(--projects);
+}
+
+.project-head h1 {
+  margin-bottom: 8px;
+}
+
+.project-head .lead {
+  margin-bottom: 12px;
+}
+
+.project-head-emoji {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  font-size: 3.4rem;
+  border-radius: 28px;
+  background: var(--white);
+  border: 3px solid var(--projects);
+  transform: rotate(-5deg);
+}
+
+.project-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.project-layout + .project-layout {
+  grid-template-columns: 1fr 1fr;
+}
+
+.panel {
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 3px solid var(--line);
+}
+
+.panel h2 {
+  font-size: 1.4rem;
+}
+
+.materials {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.materials li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 2px dotted var(--line);
+}
+
+.materials input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 3px;
+  accent-color: var(--projects);
+}
+
+.materials input:checked + label {
+  text-decoration: line-through;
+  color: var(--ink-soft);
+}
+
+.project-steps {
+  counter-reset: pstep;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-steps li {
+  counter-increment: pstep;
+  position: relative;
+  padding: 8px 0 12px 52px;
+  min-height: 44px;
+}
+
+.project-steps li::before {
+  content: counter(pstep);
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--projects);
+  color: var(--white);
+  font-weight: 900;
+}
+
+.panel-outcome {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.panel-skills {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+}
+
+.panel-photo {
+  margin-bottom: 22px;
+  border-style: dashed;
+  border-color: var(--projects);
+}
+
+.privacy-note {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  font-size: 0.98rem;
+}
+
+.photo-preview {
+  margin-bottom: 14px;
+}
+
+.photo-preview img {
+  display: block;
+  max-height: 420px;
+  border-radius: var(--radius);
+  border: 4px solid var(--white);
+  box-shadow: var(--shadow);
+}
+
+.photo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  max-width: 360px;
+  height: 180px;
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.photo-empty span:first-child {
+  font-size: 2.6rem;
+}
+
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.photo-pick:focus-visible {
+  box-shadow: 0 4px 0 var(--ink), var(--focus);
+}
+
+.photo-status:empty {
+  display: none;
+}
+
+.photo-status {
+  margin: 12px 0 0;
+  font-weight: 700;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 760px) {
+  .project-layout,
+  .project-layout + .project-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .project-head {
+    flex-direction: column;
+  }
+
+  .project-head-emoji {
+    width: 76px;
+    height: 76px;
+    font-size: 2.6rem;
+  }
+}
+
+@media print {
+  .project-head,
+  .projects-head,
+  .panel {
+    background: none;
+    border: 1px solid #999;
+  }
+
+  .panel-photo,
+  .project-actions,
+  .filters {
+    display: none;
+  }
+
+  .project-layout,
+  .project-layout + .project-layout {
+    grid-template-columns: 1fr;
+  }
+}

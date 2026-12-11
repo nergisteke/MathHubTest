@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Ideas | Math Hub</title>
+  <meta name="description" content="Hands-on math projects for your grade.">
+  <meta name="theme-color" content="#6558d3">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/projects.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <script type="module" src="../js/pages/projects.js"></script>
+</head>
+<body class="">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../index.html">
+        <span class="logo-mark" aria-hidden="true">✦</span>
+        <span class="logo-text">Math Hub</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a class="nav-link nav-games" href="../games/games.html">Games</a></li>
+          <li><a class="nav-link nav-projects" href="../projects/projects.html" aria-current="page">Projects</a></li>
+          <li><a class="nav-link nav-puzzles" href="../puzzles/puzzles.html">Puzzles</a></li>
+        </ul>
+      </nav>
+      <div id="profile" class="profile"></div>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container">
+      <header class="page-head projects-head">
+        <p class="eyebrow">Hands-on math</p>
+        <h1>Project Ideas <span id="projects-grade" class="h1-sub"></span></h1>
+        <p class="lead">Build, measure, and create! Pick a topic to find a project.</p>
+      </header>
+      <section class="filters">
+        <label for="topic-filter" class="filter-label">Choose a topic</label>
+        <select id="topic-filter" class="topic-select"></select>
+      </section>
+      <p id="project-count" class="filter-count" role="status" aria-live="polite"></p>
+      <div id="project-list" class="card-grid project-grid">
+        <p class="loading">Loading projects…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-bottom">© <span id="year">2026</span> Math Hub</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,252 @@
+/* =========================================================
+   Math Hub: Grade 3 Games
+   Grade 3 uses the shared game engine (g5games.css) and the Grade 4 kit pieces,
+   with a warm "storybook garden" look on top: leafy greens, peach and sunflower.
+   Shared Grade 3 pieces start with .g3-; each topic has a short prefix
+   (mg-, fs-, wp-, pr-, fb-, fq-, tt-, ms-, pm-, ar-, cs-, dg-).
+   ========================================================= */
+
+.g3-page {
+  --g5-night: #14301f;
+  --g5-deep: #1c4530;
+  --g5-cyan: #6ee7b7;
+  --g5-violet: #fb923c;
+  --g5-gold: #facc15;
+  --g3-leaf: #22c55e;
+  --g3-peach: #fdba74;
+  --g3-sun: #facc15;
+  --g3-ink: #1f2937;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(250, 204, 21, 0.3) 0 160px, transparent 161px),
+    radial-gradient(circle at 94% 14%, rgba(253, 186, 116, 0.28) 0 140px, transparent 141px),
+    radial-gradient(ellipse at 50% 108%, rgba(34, 197, 94, 0.35) 0 420px, transparent 421px),
+    linear-gradient(180deg, #17402a 0%, #1f5236 55%, #163a26 100%);
+  background-attachment: fixed;
+}
+.g3-page .g5-xp-fill,
+.g3-page .g5-world-progress span { background: linear-gradient(90deg, var(--g3-sun), var(--g3-leaf)); }
+.g3-page .g5-hud { background: linear-gradient(90deg, rgba(34, 197, 94, 0.28), rgba(253, 186, 116, 0.22)); }
+.g3-page .g5-world-link { border-width: 3px; border-style: solid; border-radius: 22px; }
+.g3-page .g5-panel { border: 3px solid #fde68a; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18), 0 14px 28px rgba(0, 0, 0, 0.22); }
+.g3-page .g5-btn { border-radius: 999px; }
+
+/* ---------- Grade 3 themes ---------- */
+
+.g5-theme-g3garden { --g5-bg: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 40%, #4ade80 40%, #166534 100%); --g5-scene: radial-gradient(circle at 10% 12%, rgba(254,240,138,.95) 0 30px, transparent 31px), repeating-linear-gradient(90deg, rgba(21,128,61,.25) 0 6px, transparent 6px 26px); }
+.g5-theme-g3monster { --g5-bg: radial-gradient(circle at 50% 110%, #7c3aed, #2e1065 70%); --g5-scene: radial-gradient(circle at 18% 30%, rgba(163,230,53,.25) 0 26px, transparent 27px), radial-gradient(circle at 82% 22%, rgba(244,114,182,.22) 0 34px, transparent 35px); }
+.g5-theme-g3park { --g5-bg: linear-gradient(180deg, #f472b6 0%, #fb923c 50%, #16a34a 50%, #14532d 100%); --g5-scene: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.08) 0 10deg, transparent 10deg 20deg); }
+.g5-theme-g3forest { --g5-bg: linear-gradient(180deg, #14532d, #052e16); --g5-scene: repeating-linear-gradient(100deg, rgba(134,239,172,.1) 0 12px, transparent 12px 60px), radial-gradient(circle at 80% 15%, rgba(254,240,138,.25), transparent 25%); }
+.g5-theme-g3dungeon { --g5-bg: linear-gradient(180deg, #44403c, #1c1917); --g5-scene: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 2px, transparent 2px 34px), repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 2px, transparent 2px 68px); }
+.g5-theme-g3picnic { --g5-bg: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 38%, #86efac 38%, #15803d 100%); --g5-scene: repeating-linear-gradient(45deg, rgba(239,68,68,.16) 0 16px, transparent 16px 32px); }
+.g5-theme-g3academy { --g5-bg: linear-gradient(180deg, #4c1d95, #1e1b4b); --g5-scene: radial-gradient(circle at 85% 18%, rgba(250,204,21,.25), transparent 22%), repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 28px); }
+.g5-theme-g3mystery { --g5-bg: linear-gradient(180deg, #1f2937, #030712); --g5-scene: radial-gradient(ellipse at 30% 0%, rgba(250,204,21,.2), transparent 45%); }
+.g5-theme-g3town { --g5-bg: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 52%, #a16207 52%, #713f12 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 44px, transparent 44px 70px); }
+.g5-theme-g3machine { --g5-bg: linear-gradient(180deg, #0e7490, #083344); --g5-scene: radial-gradient(circle at 15% 80%, rgba(250,204,21,.2) 0 40px, transparent 41px), radial-gradient(circle at 88% 25%, rgba(255,255,255,.12) 0 30px, transparent 31px); }
+.g5-theme-g3engineer { --g5-bg: linear-gradient(180deg, #c2410c, #431407); --g5-scene: repeating-linear-gradient(135deg, rgba(250,204,21,.14) 0 16px, rgba(0,0,0,.12) 16px 32px); }
+.g5-theme-g3robot { --g5-bg: linear-gradient(180deg, #334155, #0f172a); --g5-scene: repeating-linear-gradient(0deg, rgba(56,189,248,.1) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(56,189,248,.1) 0 1px, transparent 1px 22px); }
+.g5-theme-g3bakery { --g5-bg: linear-gradient(180deg, #fbcfe8 0%, #f9a8d4 55%, #a16207 55%, #713f12 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(255,255,255,.35) 0 18px, rgba(244,114,182,.2) 18px 36px); }
+.g5-theme-g3builder { --g5-bg: linear-gradient(180deg, #be185d, #500724); --g5-scene: radial-gradient(circle at 20% 25%, rgba(253,186,116,.25) 0 24px, transparent 25px), radial-gradient(circle at 75% 70%, rgba(253,186,116,.2) 0 36px, transparent 37px); }
+.g5-theme-g3kingdom { --g5-bg: linear-gradient(180deg, #2563eb 0%, #60a5fa 45%, #16a34a 45%, #14532d 100%); --g5-scene: radial-gradient(circle at 88% 12%, rgba(254,240,138,.9) 0 26px, transparent 27px); }
+.g5-theme-g3arena { --g5-bg: radial-gradient(ellipse at 50% 100%, #dc2626, #450a0a 70%); --g5-scene: radial-gradient(ellipse at 50% 100%, rgba(250,204,21,.3), transparent 55%); }
+.g5-theme-g3council { --g5-bg: linear-gradient(180deg, #7c2d12, #431407); --g5-scene: repeating-linear-gradient(90deg, rgba(250,204,21,.12) 0 4px, transparent 4px 90px); }
+.g5-theme-g3time { --g5-bg: radial-gradient(circle at 50% 40%, #6d28d9, #1e1b4b 70%); --g5-scene: repeating-conic-gradient(from 0deg at 50% 40%, rgba(255,255,255,.07) 0 3deg, transparent 3deg 30deg); }
+.g5-theme-g3race { --g5-bg: linear-gradient(180deg, #ea580c, #7c2d12); --g5-scene: repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 30px, rgba(0,0,0,.1) 30px 60px); }
+.g5-theme-g3day { --g5-bg: linear-gradient(180deg, #fde68a 0%, #fdba74 35%, #f472b6 70%, #6d28d9 100%); --g5-scene: radial-gradient(circle at 15% 18%, rgba(255,255,255,.7) 0 34px, transparent 35px); }
+.g5-theme-g3lab { --g5-bg: linear-gradient(180deg, #0369a1, #0c4a6e); --g5-scene: radial-gradient(circle at 12% 80%, rgba(110,231,183,.25) 0 40px, transparent 41px), repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 30px); }
+.g5-theme-g3mission { --g5-bg: linear-gradient(180deg, #0f766e, #042f2e); --g5-scene: radial-gradient(circle at 85% 20%, rgba(250,204,21,.22), transparent 24%); }
+.g5-theme-g3center { --g5-bg: linear-gradient(180deg, #93c5fd 0%, #dbeafe 45%, #a8a29e 45%, #57534e 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(255,255,255,.2) 0 56px, transparent 56px 80px); }
+.g5-theme-g3fence { --g5-bg: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 42%, #84cc16 42%, #3f6212 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(120,53,15,.35) 0 8px, transparent 8px 46px); }
+.g5-theme-g3puzzle { --g5-bg: linear-gradient(180deg, #0d9488, #134e4a); --g5-scene: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 2px, transparent 2px 40px), repeating-linear-gradient(90deg, rgba(255,255,255,.06) 0 2px, transparent 2px 40px); }
+.g5-theme-g3farm { --g5-bg: linear-gradient(180deg, #fde68a 0%, #fef3c7 30%, #65a30d 30%, #365314 100%); --g5-scene: repeating-linear-gradient(170deg, rgba(254,240,138,.12) 0 10px, transparent 10px 36px); }
+.g5-theme-g3tile { --g5-bg: linear-gradient(180deg, #115e59, #042f2e); --g5-scene: repeating-conic-gradient(rgba(255,255,255,.07) 0 25%, transparent 0 50%) 0 0 / 48px 48px; }
+.g5-theme-g3blueprint { --g5-bg: linear-gradient(180deg, #1d4ed8, #172554); --g5-scene: repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 1px, transparent 1px 24px); }
+.g5-theme-g3room { --g5-bg: linear-gradient(180deg, #fbcfe8 0%, #f5d0fe 60%, #d6b38a 60%, #92400e 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 40px, transparent 40px 80px); }
+.g5-theme-g3museum { --g5-bg: linear-gradient(180deg, #5b21b6, #2e1065); --g5-scene: repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 10px, transparent 10px 120px); }
+.g5-theme-g3trail { --g5-bg: linear-gradient(180deg, #4d7c0f, #1a2e05); --g5-scene: radial-gradient(circle at 20% 70%, rgba(250,204,21,.2) 0 22px, transparent 23px), radial-gradient(circle at 70% 30%, rgba(244,114,182,.2) 0 18px, transparent 19px); }
+.g5-theme-g3city { --g5-bg: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 48%, #64748b 48%, #1e293b 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(15,23,42,.3) 0 40px, transparent 40px 56px, rgba(15,23,42,.2) 56px 90px, transparent 90px 110px); }
+.g5-theme-g3agency { --g5-bg: linear-gradient(180deg, #78350f, #292524); --g5-scene: radial-gradient(circle at 75% 20%, rgba(250,204,21,.22), transparent 30%); }
+.g5-theme-g3case { --g5-bg: linear-gradient(180deg, #334155, #020617); --g5-scene: repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 2px, transparent 2px 8px); }
+.g5-theme-g3carnival { --g5-bg: linear-gradient(180deg, #dc2626 0%, #f97316 50%, #facc15 100%); --g5-scene: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 30px, transparent 30px 60px); }
+
+/* ---------- Shared kit pieces used inside Grade 3 ---------- */
+
+.g3-page :is(.g4-card, .cs-card) {
+  display: inline-grid; place-items: center; gap: 0.2rem; min-width: 48px; min-height: 48px; padding: 0.35rem 0.6rem;
+  border-radius: 14px; background: #fff; border: 2px solid #cbd5e1; box-shadow: 0 3px 0 #94a3b8; color: #0f172a; font: inherit; font-weight: 800;
+}
+.g3-page .g4-bin {
+  display: grid; justify-items: center; align-content: start; gap: 0.3rem; min-width: 96px; min-height: 110px; padding: 0.5rem;
+  border-radius: 16px; background: #f0fdf4; border: 2px dashed #86efac;
+}
+.g3-page .g5-zone-hover { background: #fef9c3 !important; border-color: #f59e0b !important; }
+.g3-page .g5-selected { outline: 3px solid var(--g3-sun); outline-offset: 2px; }
+.g3-page .g4-toggle[aria-pressed='true'] { background: #dcfce7; border-color: #16a34a; box-shadow: inset 0 0 0 2px #16a34a; }
+
+/* Shared prompt text */
+.g3-page :is(.mg-task, .mg-read, .fs-task, .fs-riddle, .fs-read, .wp-story, .pr-task, .fb-story, .fq-story, .fq-note, .tt-story, .tt-timer,
+  .ms-story, .ms-tag, .ms-read, .pm-story, .pm-tag, .pm-read, .ar-story, .ar-tag, .ar-tip, .ar-read, .cs-story, .cs-claim, .dg-story, .dg-list) {
+  font-size: 1.12rem; font-weight: 700; line-height: 1.45; text-align: center; max-width: 62ch; color: var(--g3-ink);
+}
+.g3-page :is(.mg-big, .fs-big, .pr-eq, .fb-big, .fq-vs, .ms-big) { font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
+.g3-page :is(.ms-tag, .pm-tag, .ar-tag, .tt-timer, .wp-stamp) { padding: 0.35rem 0.8rem; border-radius: 999px; background: #fef3c7; border: 2px dashed #f59e0b; }
+.g3-page :is(.ms-read, .pm-read, .ar-read, .fs-read, .mg-read) { color: #166534; }
+.g3-page .cs-claim { font-size: 1.3rem; padding: 0.6rem 1rem; border-radius: 16px; background: #f5f3ff; border: 2px solid #c4b5fd; }
+
+/* Wrapping rows */
+.g3-page :is(.mg-controls, .mg-monsters, .fs-baskets, .fs-teams, .fs-facts, .fb-row, .fb-tray, .fb-cutrow, .fq-cards, .fq-fighters, .fq-pics, .fq-pizzas, .fq-order,
+  .tt-clocks, .pr-two, .pr-blocks, .pr-io, .ms-pair, .ms-tools, .pm-pair, .pm-row, .ar-pair, .ar-row, .cs-family, .g3-groups) {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem;
+}
+.g3-page :is(.pm-pair, .ar-pair, .cs-family) figure { margin: 0; display: grid; justify-items: center; gap: 0.3rem; }
+.g3-page figcaption { font-weight: 800; color: #334155; }
+
+/* ---------- Kit: clocks ---------- */
+.g3-clock { max-width: 100%; height: auto; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.15)); }
+.g3-clock-set { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem; max-width: 560px; }
+.g3-clock-read { min-width: 5ch; padding: 0.2rem 0.6rem; border-radius: 10px; background: #0f172a; color: #4ade80; font: 900 1.4rem ui-monospace, Menlo, monospace; text-align: center; }
+
+/* ---------- Kit: graphs ---------- */
+.g3-graph { display: grid; justify-items: center; gap: 0.4rem; width: min(100%, 620px); }
+.g3-bargraph { width: 100%; height: auto; background: #fff; border-radius: 12px; }
+.g3-bar-ctrls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.g3-bar-ctrl { display: grid; justify-items: center; gap: 0.15rem; min-width: 76px; padding: 0.25rem; border-radius: 12px; background: #f1f5f9; }
+.g3-bar-ctrl small { font-weight: 800; font-size: 0.75rem; }
+.g3-pgraph { display: grid; gap: 0.3rem; width: min(100%, 560px); padding: 0.6rem; border-radius: 14px; background: #fffbeb; border: 2px solid #fcd34d; }
+.g3-pg-title { font-weight: 900; text-align: center; }
+.g3-pg-row { display: grid; grid-template-columns: 8.5em 1fr; align-items: center; gap: 0.5rem; padding: 0.15rem 0; border-bottom: 1px dashed #fcd34d; }
+.g3-pg-label { font-weight: 800; }
+.g3-pg-icons { display: flex; flex-wrap: wrap; gap: 2px; font-size: 1.35rem; }
+.g3-pg-icon.half { display: inline-block; width: 0.62em; overflow: hidden; }
+.g3-pg-key { font-weight: 800; text-align: right; color: #92400e; }
+
+/* ---------- Kit: painter, beaker, scale, groups ---------- */
+.g3-page .g4-scene { background: rgba(15, 23, 42, 0.62); border-color: rgba(255, 255, 255, 0.4); }
+.g3-painter { width: min(100%, 460px); height: auto; background: #fff; border-radius: 10px; touch-action: manipulation; }
+.g3-cell { cursor: pointer; }
+.g3-cell:hover, .g3-cell:focus-visible { fill-opacity: 0.8; stroke: #f59e0b; stroke-width: 2; outline: none; }
+.g3-beaker, .g3-scale { max-width: 100%; height: auto; }
+.g3-groups { font-size: 1.3rem; }
+.g3-group { display: grid; justify-items: center; padding: 0.3rem 0.4rem; border-radius: 14px; background: #fef3c7; border: 2px solid #fcd34d; }
+.g3-group-box { font-size: 1.6rem; }
+.g3-group-items { display: flex; flex-wrap: wrap; justify-content: center; max-width: 7em; }
+
+/* ---------- 1 Multiplication (mg-) ---------- */
+.mg-bed { display: grid; justify-items: center; gap: 0.5rem; width: 100%; }
+.mg-bed .g4-array { padding: 0.6rem; border-radius: 14px; background: #a16207; box-shadow: inset 0 0 0 4px #713f12; font-size: 1.5rem; }
+.mg-line { width: 100%; display: grid; justify-items: center; gap: 0.3rem; }
+.mg-monster { display: grid; justify-items: center; padding: 0.3rem 0.5rem; border-radius: 16px; background: #ede9fe; border: 2px solid #a78bfa; }
+.mg-face { font-size: 2rem; line-height: 1.1; }
+
+/* ---------- 2 Division (fs-) ---------- */
+.fs-pile { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; min-height: 2.4rem; max-width: 520px; font-size: 1.5rem; }
+.fs-basket { display: grid; justify-items: center; align-content: start; min-width: 84px; min-height: 84px; padding: 0.35rem; border-radius: 0 0 22px 22px; background: #fde68a; border: 3px solid #a16207; font: inherit; font-weight: 800; cursor: pointer; }
+.fs-basket:hover, .fs-basket:focus-visible { background: #fef08a; }
+.fs-items { display: flex; flex-wrap: wrap; justify-content: center; max-width: 90px; font-size: 1.1rem; }
+.fs-who { font-size: 1.6rem; }
+.fs-team { display: grid; justify-items: center; padding: 0.35rem; min-width: 70px; border-radius: 14px; background: #dcfce7; border: 2px solid #22c55e; }
+.fs-team.left { background: #fee2e2; border-color: #ef4444; }
+.fs-door { background: linear-gradient(180deg, #fafaf9, #e7e5e4); }
+.fs-lock { font-size: 2.4rem; text-align: center; }
+.fs-family { display: flex; justify-content: center; }
+.fs-tri { display: grid; justify-items: center; gap: 0.2rem; padding: 0.6rem 1rem; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: #fde68a; min-width: 160px; padding-top: 1.4rem; font-weight: 900; }
+.fs-facts p { padding: 0.2rem 0.6rem; border-radius: 10px; background: #f1f5f9; font-weight: 800; }
+
+/* ---------- 3 Word problems (wp-) ---------- */
+.wp-stamp { font-weight: 900; letter-spacing: 0.1em; color: #7c3aed; }
+.wp-card { padding: 0.5rem 0.8rem; border-radius: 12px; background: #f5f3ff; border: 2px solid #c4b5fd; font-weight: 800; }
+.wp-tape { display: grid; gap: 0.25rem; width: min(100%, 560px); }
+.wp-total { display: grid; place-items: center; padding: 0.15rem; border: 2px solid #0f172a; border-bottom: 0; border-radius: 8px 8px 0 0; font-weight: 900; }
+.wp-bar { display: flex; min-height: 48px; border: 3px solid #0f172a; border-radius: 6px; overflow: hidden; }
+.wp-part { display: grid; place-items: center; min-width: 2.2em; padding: 0 0.3rem; background: #bfdbfe; border-right: 2px solid #0f172a; font-weight: 900; }
+.wp-part:last-child { border-right: 0; }
+.wp-part.unknown { background: #fde68a; }
+
+/* ---------- 4 Properties (pr-) ---------- */
+.pr-machine, .pr-lab { background: linear-gradient(180deg, #ecfeff, #cffafe); }
+.pr-machine-top { display: flex; justify-content: center; font-size: 2rem; }
+.pr-gear { display: inline-block; animation: pr-spin 6s linear infinite; }
+@keyframes pr-spin { to { transform: rotate(360deg); } }
+.pr-in, .pr-out { display: inline-grid; place-items: center; min-width: 2.6em; min-height: 2.6em; border-radius: 14px; background: #fff; border: 3px solid #0891b2; font-size: 1.4rem; font-weight: 900; }
+.pr-out { border-color: #16a34a; background: #dcfce7; }
+.pr-op { font-size: 1.6rem; font-weight: 900; color: #0e7490; }
+.pr-scale { font-size: 2.2rem; text-align: center; }
+.pr-split { display: grid; justify-items: center; gap: 0.4rem; width: 100%; }
+.pr-cut { display: inline-block; width: 4px; min-height: 2em; background: #dc2626; }
+.pr-code { margin: 0; padding: 0.6rem 0.9rem; border-radius: 12px; background: #0f172a; color: #a7f3d0; font: 700 1rem/1.5 ui-monospace, Menlo, monospace; text-align: left; white-space: pre; overflow-x: auto; max-width: 100%; }
+.pr-track, .pr-run { width: 100%; display: grid; justify-items: center; gap: 0.4rem; }
+
+/* ---------- 5 Understanding fractions (fb-) ---------- */
+.fb-shop, .fb-bakery { background: linear-gradient(180deg, #fff7ed, #ffe4e6); }
+.fb-bar { display: flex; width: min(100%, 420px); min-height: 52px; border: 3px solid #831843; border-radius: 8px; overflow: hidden; background: #fff; }
+.fb-part { border-right: 2px solid #831843; background: #fff; }
+.fb-part:last-child { border-right: 0; }
+.fb-part.on { background: var(--c, #f472b6); }
+.fb-stack { display: grid; gap: 0.6rem; justify-items: center; width: 100%; }
+.fb-pickbar { width: min(100%, 440px); display: flex; justify-content: center; }
+.fb-cake, .fb-line { display: grid; justify-items: center; width: 100%; }
+.fb-cup { min-width: 52px; min-height: 52px; border-radius: 14px; border: 2px solid #f9a8d4; background: #fff; font-size: 1.7rem; cursor: pointer; }
+.fb-cup[aria-pressed='true'] { background: #fce7f3; border-color: #db2777; box-shadow: inset 0 0 0 2px #db2777; }
+
+/* ---------- 6 Comparing fractions (fq-) ---------- */
+.fq-land { display: grid; gap: 0.3rem; width: min(100%, 440px); }
+.fq-flag { font-weight: 900; }
+.fq-strip { display: flex; min-height: 44px; border: 3px solid #1e293b; border-radius: 8px; overflow: hidden; background: #fff; }
+.fq-field { flex: 1; border-right: 2px solid #1e293b; }
+.fq-field:last-child { border-right: 0; }
+.fq-field.on { background: var(--c, #2563eb); }
+.fq-lines { display: grid; gap: 0.4rem; width: 100%; }
+.fq-fighter { display: grid; justify-items: center; padding: 0.5rem 0.9rem; border-radius: 18px; background: #fff7ed; border: 3px solid #fb923c; font-size: 1.6rem; font-weight: 900; }
+.fq-x { font-size: 1.4rem; color: #dc2626; }
+.fq-card { padding: 0.5rem; border-radius: 16px; background: #fff; border: 2px solid #cbd5e1; cursor: pointer; font: inherit; min-width: 180px; }
+.fq-card:disabled { opacity: 0.45; }
+.fq-slot { padding: 0.3rem 0.7rem; border-radius: 12px; background: #fef3c7; border: 2px dashed #f59e0b; font-weight: 800; min-width: 6em; text-align: center; }
+.fq-pizza { display: inline-block; line-height: 1; }
+.fq-pizza.big { font-size: 4.5rem; }
+.fq-pizza.small { font-size: 2.4rem; }
+.fq-sym { font-weight: 900; }
+
+/* ---------- 7 Time (tt-) ---------- */
+.tt-station { background: linear-gradient(180deg, #f5f3ff, #ede9fe); }
+.tt-line { width: 100%; max-width: 680px; height: auto; background: #fff; border-radius: 12px; }
+.tt-arrow { font-size: 2rem; color: #7c3aed; }
+
+/* ---------- 8 Measurement (ms-) ---------- */
+.ms-lab { background: linear-gradient(180deg, #f0f9ff, #e0f2fe); }
+.ms-op { font-size: 2rem; font-weight: 900; color: #0369a1; }
+.ms-ruler { width: 100%; max-width: 640px; height: auto; }
+.ms-tank { display: grid; justify-items: center; gap: 0.2rem; }
+.ms-food[aria-pressed='true'] { background: #fef3c7 !important; border-color: #d97706 !important; }
+
+/* ---------- 9 Perimeter (pm-) ---------- */
+.pm-yard, .pm-site { background: linear-gradient(180deg, #f7fee7, #ecfccb); }
+.pm-fig { width: auto; max-width: 100%; max-height: 360px; height: auto; }
+
+/* ---------- 10 Area (ar-) ---------- */
+.ar-cave, .ar-plan { background: linear-gradient(180deg, #f0fdfa, #ccfbf1); }
+.ar-tip { color: #0f766e; font-size: 1rem; }
+
+/* ---------- 11 Classifying shapes (cs-) ---------- */
+.cs-hall { background: linear-gradient(180deg, #faf5ff, #f3e8ff); }
+.cs-exhibit { padding: 0.25rem; min-width: 96px; border-radius: 16px; }
+.cs-exhibit svg { display: block; }
+.cs-part { max-width: 100%; height: auto; }
+.cs-dots { width: min(100%, 380px); height: auto; background: #fff; border-radius: 14px; touch-action: manipulation; }
+.cs-dot { cursor: pointer; }
+.cs-dot:hover, .cs-dot:focus-visible { r: 12; outline: none; }
+
+/* ---------- 12 Data and graphs (dg-) ---------- */
+.dg-agency, .dg-site { background: linear-gradient(180deg, #fffbeb, #fef3c7); }
+.dg-lineplot { width: 100%; max-width: 640px; height: auto; background: #fff; border-radius: 12px; }
+.dg-col { cursor: pointer; }
+.dg-col:hover, .dg-col:focus-visible { fill: rgba(250, 204, 21, 0.2); outline: none; }
+.dg-tally { border-collapse: collapse; font-weight: 800; }
+.dg-tally th, .dg-tally td { padding: 0.3rem 0.7rem; border-bottom: 2px dashed #fcd34d; text-align: left; }
+.dg-tally td { font-family: ui-monospace, Menlo, monospace; letter-spacing: 0.08em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-gear { animation: none !important; }
+}
+@media (max-width: 560px) {
+  .g3-pg-row { grid-template-columns: 6.5em 1fr; }
+  .fs-basket { min-width: 64px; min-height: 64px; }
+}

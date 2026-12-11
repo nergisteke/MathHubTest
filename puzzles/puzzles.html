@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puzzles | Math Hub</title>
+  <meta name="description" content="A new math puzzle every day.">
+  <meta name="theme-color" content="#6558d3">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/puzzles.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <script type="module" src="../js/pages/puzzles.js"></script>
+</head>
+<body class="">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../index.html">
+        <span class="logo-mark" aria-hidden="true">✦</span>
+        <span class="logo-text">Math Hub</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-text">Menu</span>
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <ul>
+          <li><a class="nav-link nav-games" href="../games/games.html">Games</a></li>
+          <li><a class="nav-link nav-projects" href="../projects/projects.html">Projects</a></li>
+          <li><a class="nav-link nav-puzzles" href="../puzzles/puzzles.html" aria-current="page">Puzzles</a></li>
+        </ul>
+      </nav>
+      <div id="profile" class="profile"></div>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <div class="container">
+      <header class="page-head puzzles-head">
+        <p class="eyebrow">A new puzzle every day</p>
+        <h1>Puzzles <span id="puzzle-grade" class="h1-sub"></span></h1>
+        <p id="streak" class="streak" role="status"></p>
+      </header>
+      <section id="today" class="today-section" aria-label="Today’s puzzle">
+        <p class="loading">Loading today’s puzzle…</p>
+      </section>
+      <section class="types-section" aria-labelledby="types-title">
+        <h2 id="types-title">Play any puzzle</h2>
+        <div id="types" class="type-grid"></div>
+      </section>
+      <section class="archive-section" aria-labelledby="archive-title">
+        <div class="archive-head">
+          <h2 id="archive-title">Past daily puzzles</h2>
+        </div>
+        <p class="small">Missed a day? Try the puzzles from the last two weeks.</p>
+        <ul id="archive" class="archive-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-bottom">© <span id="year">2026</span> Math Hub</p>
+  </footer>
+</body>
+</html>

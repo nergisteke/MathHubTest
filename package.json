@@ -1,0 +1,11 @@
+{
+  "name": "math-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Math Hub: an interactive K-5 math website (HTML, CSS, vanilla JavaScript).",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev-server.mjs",
+    "test": "node tests/validate.mjs && node tests/g5math.mjs && node tests/g4math.mjs && node tests/g3math.mjs && node tests/g2math.mjs && node tests/g1math.mjs && node tests/api.mjs && node tests/arcade.mjs && node tests/g2world.mjs"
+  }
+}

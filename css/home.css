@@ -1,0 +1,367 @@
+/* =========================================================
+   Math Hub: homepage
+   ========================================================= */
+
+.home {
+  --grade: var(--blue);
+}
+
+.hero {
+  background: linear-gradient(160deg, #e0f0ff 0%, #fff6d8 60%, #ffe8f0 100%);
+  border-bottom: 4px solid var(--white);
+  padding: 44px 0 36px;
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero-hello {
+  display: inline-block;
+  padding: 4px 14px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: var(--white);
+  font-weight: 800;
+  box-shadow: var(--shadow);
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 6vw, 3.6rem);
+  margin-bottom: 14px;
+}
+
+.hero-brand {
+  color: var(--blue);
+  background: linear-gradient(90deg, var(--red), var(--orange), var(--green), var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-lead {
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+  max-width: 36ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.hero-svg {
+  width: 100%;
+  max-width: 420px;
+  display: block;
+  margin: 0 auto;
+}
+
+.float-a {
+  animation: float 4s ease-in-out infinite;
+}
+
+.float-b {
+  animation: float 4.6s ease-in-out infinite 0.6s;
+}
+
+.float-c {
+  animation: float 5.2s ease-in-out infinite 1.2s;
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-lead {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-svg {
+    max-width: 260px;
+  }
+}
+
+/* ---------- Continue card ---------- */
+
+.continue {
+  margin-top: 28px;
+}
+
+.continue-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px;
+  background: var(--white);
+  border: 3px solid var(--grade);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.continue-card:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.continue-mascot {
+  font-size: 2.4rem;
+}
+
+.continue-label {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.continue-text {
+  display: block;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.continue-arrow {
+  margin-left: auto;
+  font-size: 1.6rem;
+  font-weight: 900;
+}
+
+/* ---------- Sections ---------- */
+
+.home-section {
+  margin-top: 44px;
+}
+
+.home-section .section-title {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+/* Three main feature cards */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.feature-card {
+  --feat: var(--games);
+  --feat-tint: var(--games-tint);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 24px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  border: 4px solid var(--feat);
+  box-shadow: 0 8px 0 var(--feat);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 13px 0 var(--feat);
+}
+
+.feature-card:focus-visible {
+  box-shadow: 0 8px 0 var(--feat), var(--focus);
+  border-radius: var(--radius-lg);
+}
+
+.feature-projects {
+  --feat: var(--projects);
+  --feat-tint: var(--projects-tint);
+}
+
+.feature-puzzles {
+  --feat: var(--puzzles);
+  --feat-tint: var(--puzzles-tint);
+}
+
+.feature-art {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  font-size: 2.8rem;
+  border-radius: 24px;
+  background: var(--feat-tint);
+  transform: rotate(-4deg);
+}
+
+.feature-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--feat);
+}
+
+.feature-text {
+  color: var(--ink-soft);
+  flex: 1;
+}
+
+.feature-go {
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--feat);
+  color: var(--white);
+  font-weight: 800;
+}
+
+@media (max-width: 860px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* How it works */
+.how-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.how-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 22px 12px 16px;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 3px solid var(--line);
+}
+
+.how-steps span:last-child {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.how-num {
+  position: absolute;
+  top: -14px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.how-icon {
+  font-size: 2rem;
+}
+
+@media (max-width: 860px) {
+  .how-steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 26px;
+  }
+}
+
+/* Today's puzzles */
+.today-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.today .section-title {
+  margin: 0;
+  text-align: left;
+}
+
+.teaser-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.teaser-item {
+  --level: var(--purple);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 3px solid var(--level);
+  border-left-width: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+
+.teaser-item:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+.teaser-icon {
+  font-size: 1.8rem;
+}
+
+.teaser-level {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.teaser-title {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 760px) {
+  .teaser-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Single "today's puzzle" teaser */
+.teaser-one .teaser-item {
+  max-width: 560px;
+}
+
+.teaser-cta {
+  margin-top: 6px;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--level) 75%, black);
+}

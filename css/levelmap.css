@@ -1,0 +1,494 @@
+/* ==================================================================
+   Adventure level map (Games page, every grade): js/components/levelmap.js
+   ================================================================== */
+
+.lm {
+  --lm-ink: #0f172a;
+  margin: 1.5rem 0 2rem;
+}
+
+/* ---------- Progress summary ---------- */
+.lm-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem 2rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-radius: 22px;
+  background: #fff;
+  border: 3px solid #e2e8f0;
+  box-shadow: 0 6px 0 #e2e8f0;
+  margin-bottom: 1.25rem;
+}
+.lm-eyebrow {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c3aed;
+}
+.lm-count {
+  margin: 0.2rem 0 0.6rem;
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  color: var(--lm-ink);
+}
+.lm-count strong {
+  color: #16a34a;
+  font-size: 1.2em;
+}
+.lm-bar {
+  height: 18px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  box-shadow: inset 0 2px 0 rgba(15, 23, 42, 0.08);
+}
+.lm-bar span {
+  display: block;
+  height: 100%;
+  min-width: 18px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #22c55e, #facc15);
+  transition: width 0.6s ease;
+}
+.lm-sub {
+  margin: 0.55rem 0 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+.lm-medals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-content: flex-end;
+}
+.lm-medal {
+  display: grid;
+  justify-items: center;
+  width: 84px;
+  text-align: center;
+  opacity: 0.75;
+}
+.lm-medal.won {
+  opacity: 1;
+}
+.lm-medal-art svg {
+  width: 44px;
+  height: 50px;
+  display: block;
+}
+.lm-medal.won .lm-medal-art svg {
+  animation: lm-bob 2.4s ease-in-out infinite;
+}
+.lm-medal-name {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--lm-ink);
+  line-height: 1.15;
+}
+.lm-medal-count {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+/* ---------- Map canvas ---------- */
+.lm-map {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+  min-height: 400px;
+  background: #ecfccb;
+}
+.lm-art,
+.lm-art svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.lm-twinkle {
+  animation: lm-twinkle 3s ease-in-out infinite;
+}
+.lm-nodes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Section banners ---------- */
+.lm-banner {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 3px solid var(--accent);
+  box-shadow: 0 5px 0 var(--accent);
+  white-space: nowrap;
+  z-index: 2;
+}
+.lm-banner-n {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: var(--accent);
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+}
+.lm-banner-name {
+  font-weight: 900;
+  font-size: 1.15rem;
+  color: var(--lm-ink);
+}
+.lm-banner-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+/* ---------- Treasure chests ---------- */
+.lm-chest {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  z-index: 2;
+  width: 190px;
+  text-align: center;
+}
+.lm-chest-art svg {
+  width: 86px;
+  height: 74px;
+  display: block;
+  filter: drop-shadow(0 5px 0 rgba(15, 23, 42, 0.2));
+}
+.lm-chest:not(.won) .lm-chest-art svg {
+  filter: grayscale(0.55) drop-shadow(0 5px 0 rgba(15, 23, 42, 0.2));
+}
+.lm-chest.won .lm-chest-art svg {
+  animation: lm-bob 2.2s ease-in-out infinite;
+}
+.lm-shine {
+  animation: lm-twinkle 1.6s ease-in-out infinite;
+}
+.lm-chest-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--lm-ink);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+}
+.lm-chest.won .lm-chest-label {
+  background: #fef08a;
+}
+
+/* ---------- Level nodes ---------- */
+.lm-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  width: 200px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 3;
+  -webkit-tap-highlight-color: transparent;
+}
+.lm-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 30% 18% at 34% 20%, rgba(255, 255, 255, 0.6), transparent 75%), var(--accent);
+  border: 5px solid #fff;
+  box-shadow: 0 7px 0 rgba(15, 23, 42, 0.28), inset 0 -8px 0 rgba(15, 23, 42, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.lm-num {
+  position: relative;
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(15, 23, 42, 0.35);
+  line-height: 1;
+}
+.lm-badge {
+  position: absolute;
+  right: -8px;
+  top: -6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.25);
+}
+.lm-badge svg {
+  width: 20px;
+  height: 20px;
+}
+.lm-badge.ok {
+  background: #22c55e;
+  color: #fff;
+}
+.lm-badge.lock {
+  background: #64748b;
+  color: #fff;
+}
+.lm-steps {
+  display: flex;
+  gap: 2px;
+  margin-top: 0.15rem;
+}
+.lm-steps svg {
+  width: 22px;
+  height: 22px;
+}
+.lm-label {
+  max-width: 190px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--lm-ink);
+  font-weight: 800;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.18);
+}
+
+.lm-node:hover .lm-disc,
+.lm-node:focus-visible .lm-disc {
+  transform: translateY(-4px) scale(1.07);
+  box-shadow: 0 11px 0 rgba(15, 23, 42, 0.25), inset 0 -8px 0 rgba(15, 23, 42, 0.16);
+}
+.lm-node:focus-visible {
+  outline: none;
+}
+.lm-node:focus-visible .lm-label {
+  outline: 4px solid #1d4ed8;
+  outline-offset: 2px;
+}
+.lm-node:active .lm-disc {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* Done: accent disc with a green check. */
+.lm-node.is-done .lm-label {
+  background: #f0fdf4;
+}
+
+/* Open, not started: white disc ringed in the area colour. */
+.lm-node.is-open .lm-disc {
+  background: #fff;
+  border-color: var(--accent);
+}
+.lm-node.is-open .lm-num {
+  color: var(--accent);
+  text-shadow: none;
+}
+
+/* Current: bigger, golden, glowing and pulsing. */
+.lm-node.is-current {
+  z-index: 4;
+}
+.lm-node.is-current .lm-disc {
+  width: 108px;
+  height: 108px;
+  background: radial-gradient(ellipse 30% 18% at 34% 20%, rgba(255, 255, 255, 0.6), transparent 75%), linear-gradient(180deg, #fbbf24, #f59e0b);
+  border-color: #fff7ed;
+  animation: lm-pulse 1.8s ease-out infinite;
+}
+.lm-node.is-current .lm-num {
+  position: relative;
+  font-size: 2.6rem;
+}
+.lm-node.is-current .lm-label {
+  background: #fef3c7;
+  border: 3px solid #f59e0b;
+  font-size: 1.05rem;
+}
+.lm-here {
+  position: absolute;
+  bottom: calc(100% - 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 0 #1e3a8a;
+  animation: lm-bob 1.6s ease-in-out infinite;
+}
+.lm-here::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: #1d4ed8;
+}
+
+/* Locked: muted, with a lock badge. */
+.lm-node.is-locked {
+  cursor: not-allowed;
+}
+.lm-node.is-locked .lm-disc {
+  background: radial-gradient(ellipse 30% 18% at 34% 20%, rgba(255, 255, 255, 0.6), transparent 75%), #cbd5e1;
+  border-color: #f1f5f9;
+}
+.lm-node.is-locked .lm-num {
+  color: #64748b;
+  text-shadow: none;
+}
+.lm-node.is-locked .lm-label {
+  background: rgba(255, 255, 255, 0.85);
+  color: #475569;
+}
+.lm-node.is-locked .lm-steps {
+  opacity: 0.6;
+}
+.lm-node.is-locked:hover .lm-disc {
+  transform: none;
+}
+
+/* Tip shown when a locked level is tapped. */
+.lm-tip {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0.9);
+  z-index: 6;
+  max-width: 260px;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 14px;
+  background: #0f172a;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.lm-tip.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Space area: light text on dark sky. */
+.lm-chest.dark .lm-chest-label {
+  background: rgba(30, 27, 75, 0.9);
+  color: #f8fafc;
+}
+.lm-chest.dark.won .lm-chest-label {
+  background: #fef08a;
+  color: var(--lm-ink);
+}
+
+/* ---------- Animations ---------- */
+@keyframes lm-pulse {
+  0% {
+    box-shadow: 0 7px 0 rgba(15, 23, 42, 0.28), 0 0 0 0 rgba(245, 158, 11, 0.65);
+  }
+  70% {
+    box-shadow: 0 7px 0 rgba(15, 23, 42, 0.28), 0 0 0 22px rgba(245, 158, 11, 0);
+  }
+  100% {
+    box-shadow: 0 7px 0 rgba(15, 23, 42, 0.28), 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+@keyframes lm-bob {
+  0%,
+  100% {
+    transform: translate(var(--lm-x, 0), 0);
+  }
+  50% {
+    transform: translate(var(--lm-x, 0), -5px);
+  }
+}
+.lm-here {
+  --lm-x: -50%;
+}
+@keyframes lm-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lm-node.is-current .lm-disc,
+  .lm-here,
+  .lm-twinkle,
+  .lm-shine,
+  .lm-medal.won .lm-medal-art svg,
+  .lm-chest.won .lm-chest-art svg {
+    animation: none;
+  }
+}
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 760px) {
+  .lm-summary {
+    grid-template-columns: 1fr;
+  }
+  .lm-medals {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 620px) {
+  .lm-node {
+    width: 160px;
+  }
+  .lm-label {
+    max-width: 150px;
+    font-size: 0.9rem;
+  }
+  .lm-disc {
+    width: 74px;
+    height: 74px;
+  }
+  .lm-node.is-current .lm-disc {
+    width: 92px;
+    height: 92px;
+  }
+  .lm-banner {
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+  }
+  .lm-banner-count {
+    display: none;
+  }
+  .lm-map {
+    border-radius: 20px;
+  }
+}
